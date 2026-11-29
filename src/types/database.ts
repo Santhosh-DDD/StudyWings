@@ -960,6 +960,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      reorder_unit_topics: {
+        Args: { p_ordered_ids: string[]; p_unit_id: string }
+        Returns: undefined
+      }
       review_contributor_request: {
         Args: { p_approve: boolean; p_reason?: string; p_request_id: string }
         Returns: undefined

@@ -14,6 +14,12 @@ const NotFound = lazy(() => import('./pages/NotFound'))
 // TEMPORARY: replaced page by page in later sessions.
 const Placeholder = lazy(() => import('./pages/Placeholder'))
 
+const AdminDepartments = lazy(() => import('./pages/admin/Departments'))
+const AdminRegulations = lazy(() => import('./pages/admin/Regulations'))
+const AdminSemesters = lazy(() => import('./pages/admin/Semesters'))
+const AdminSubjects = lazy(() => import('./pages/admin/Subjects'))
+const AdminUnits = lazy(() => import('./pages/admin/Units'))
+
 const STUDENT = ['student', 'contributor', 'admin'] as const
 const CONTRIBUTOR = ['contributor', 'admin'] as const
 const ADMIN = ['admin'] as const
@@ -29,10 +35,7 @@ export default function App() {
           <Route path="/contact" element={<Placeholder title="Contact" session={9} />} />
           <Route path="/departments" element={<Placeholder title="Departments" session={5} />} />
           <Route path="/departments/:departmentId" element={<Placeholder title="Department" session={5} />} />
-          <Route
-            path="/semesters/:semesterId/subjects"
-            element={<Placeholder title="Semester subjects" session={5} />}
-          />
+          <Route path="/semesters/:semesterId/subjects" element={<Placeholder title="Semester subjects" session={5} />} />
           <Route path="/subjects/:subjectId" element={<Placeholder title="Subject" session={5} />} />
           <Route path="/browse" element={<Placeholder title="Browse resources" session={5} />} />
           <Route path="/resource/:id" element={<Placeholder title="Resource" session={6} />} />
@@ -72,11 +75,11 @@ export default function App() {
 
             <Route element={<ProtectedRoute allow={ADMIN} />}>
               <Route path="/admin" element={<Placeholder title="Admin dashboard" session={15} showAccount />} />
-              <Route path="/admin/departments" element={<Placeholder title="Departments" session={4} />} />
-              <Route path="/admin/regulations" element={<Placeholder title="Regulations" session={4} />} />
-              <Route path="/admin/semesters" element={<Placeholder title="Semesters" session={4} />} />
-              <Route path="/admin/subjects" element={<Placeholder title="Subjects" session={4} />} />
-              <Route path="/admin/units" element={<Placeholder title="Units and topics" session={4} />} />
+              <Route path="/admin/departments" element={<AdminDepartments />} />
+              <Route path="/admin/regulations" element={<AdminRegulations />} />
+              <Route path="/admin/semesters" element={<AdminSemesters />} />
+              <Route path="/admin/subjects" element={<AdminSubjects />} />
+              <Route path="/admin/units" element={<AdminUnits />} />
               <Route path="/admin/approvals" element={<Placeholder title="Pending approvals" session={8} />} />
               <Route path="/admin/resources" element={<Placeholder title="Resources" session={8} />} />
               <Route path="/admin/reports" element={<Placeholder title="Reports" session={14} />} />
