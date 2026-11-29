@@ -125,4 +125,4 @@ supabase/
 - Do not claim checks passed unless they were actually run.
 
 ## Current phase
-Session 1 — schema and RLS
+Session 2 — types, Supabase client and authentication
