@@ -16,6 +16,8 @@ interface CatalogFiltersProps {
   allLabel?: (level: CatalogLevel) => string
   selection: CatalogSelection
   onChange: (level: CatalogLevel, value: string) => void
+  /** Per-level validation messages (forms). */
+  errors?: Partial<Record<CatalogLevel, string>>
 }
 
 const LABELS: Record<CatalogLevel, string> = {
@@ -27,7 +29,7 @@ const LABELS: Record<CatalogLevel, string> = {
 }
 
 /** Cascading parent selectors: department > regulation > semester > subject. */
-export function CatalogFilters({ depth, selection, onChange, allLabel }: CatalogFiltersProps) {
+export function CatalogFilters({ depth, selection, onChange, allLabel, errors }: CatalogFiltersProps) {
   const departments = useAsyncData('opt-departments', async () =>
     (await departmentOptions()).map((d) => ({ value: d.id, label: `${d.name} (${d.code})` })),
   )
@@ -87,7 +89,7 @@ export function CatalogFilters({ depth, selection, onChange, allLabel }: Catalog
             placeholder={placeholder}
             options={options}
             disabled={waitingForParent || src.loading || options.length === 0}
-            error={src.error ?? undefined}
+            error={errors?.[level] ?? src.error ?? undefined}
           />
         )
       })}

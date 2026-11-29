@@ -21,6 +21,11 @@ const SubjectDetail = lazy(() => import('./pages/SubjectDetail'))
 const BrowseResources = lazy(() => import('./pages/BrowseResources'))
 const ResourceView = lazy(() => import('./pages/ResourceView'))
 
+const ContributorDashboard = lazy(() => import('./pages/contributor/Dashboard'))
+const UploadResource = lazy(() => import('./pages/contributor/UploadResource'))
+const MySubmissions = lazy(() => import('./pages/contributor/MySubmissions'))
+const SubmissionDetail = lazy(() => import('./pages/contributor/SubmissionDetail'))
+
 const AdminDepartments = lazy(() => import('./pages/admin/Departments'))
 const AdminRegulations = lazy(() => import('./pages/admin/Regulations'))
 const AdminSemesters = lazy(() => import('./pages/admin/Semesters'))
@@ -65,10 +70,10 @@ export default function App() {
             <Route path="/my-reports" element={<Placeholder title="My reports" session={14} />} />
 
             <Route element={<ProtectedRoute allow={CONTRIBUTOR} />}>
-              <Route path="/contributor" element={<Placeholder title="Contributor dashboard" session={7} showAccount />} />
-              <Route path="/contributor/upload" element={<Placeholder title="Upload resource" session={7} />} />
-              <Route path="/contributor/submissions" element={<Placeholder title="My submissions" session={7} />} />
-              <Route path="/contributor/submissions/:id" element={<Placeholder title="Submission detail" session={7} />} />
+              <Route path="/contributor" element={<ContributorDashboard />} />
+              <Route path="/contributor/upload" element={<UploadResource />} />
+              <Route path="/contributor/submissions" element={<MySubmissions />} />
+              <Route path="/contributor/submissions/:id" element={<SubmissionDetail />} />
             </Route>
 
             <Route element={<ProtectedRoute allow={ADMIN} />}>
