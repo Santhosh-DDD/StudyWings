@@ -202,6 +202,50 @@ export type Database = {
           },
         ]
       }
+      contact_messages: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          message: string
+          name: string
+          status: string
+          subject: string
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          message: string
+          name: string
+          status?: string
+          subject: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          message?: string
+          name?: string
+          status?: string
+          subject?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contact_messages_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       content_reports: {
         Row: {
           admin_note: string | null
@@ -964,6 +1008,16 @@ export type Database = {
         }
         Returns: undefined
       }
+      popular_subjects: {
+        Args: { max_results?: number }
+        Returns: {
+          department_code: string
+          subject_code: string
+          subject_id: string
+          subject_name: string
+          viewer_count: number
+        }[]
+      }
       record_resource_view: {
         Args: { p_resource_id: string }
         Returns: undefined
@@ -979,6 +1033,22 @@ export type Database = {
       review_contributor_request: {
         Args: { p_approve: boolean; p_reason?: string; p_request_id: string }
         Returns: undefined
+      }
+      search_catalog: {
+        Args: { max_results?: number; q: string }
+        Returns: {
+          department_code: string
+          kind: string
+          regulation_code: string
+          score: number
+          semester_number: number
+          subject_code: string
+          subject_id: string
+          subject_name: string
+          topic_title: string
+          unit_id: string
+          unit_number: number
+        }[]
       }
       storage_reconciliation_report: {
         Args: never

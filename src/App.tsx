@@ -14,6 +14,9 @@ const NotFound = lazy(() => import('./pages/NotFound'))
 // TEMPORARY: replaced page by page in later sessions.
 const Placeholder = lazy(() => import('./pages/Placeholder'))
 
+const Home = lazy(() => import('./pages/Home'))
+const About = lazy(() => import('./pages/About'))
+const Contact = lazy(() => import('./pages/Contact'))
 const Departments = lazy(() => import('./pages/Departments'))
 const DepartmentDetail = lazy(() => import('./pages/DepartmentDetail'))
 const SemesterSubjects = lazy(() => import('./pages/SemesterSubjects'))
@@ -44,9 +47,9 @@ export default function App() {
       <Routes>
         {/* Public pages */}
         <Route element={<PublicLayout />}>
-          <Route path="/" element={<Placeholder title="Home" session={9} />} />
-          <Route path="/about" element={<Placeholder title="About" session={9} />} />
-          <Route path="/contact" element={<Placeholder title="Contact" session={9} />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
           <Route path="/departments" element={<Departments />} />
           <Route path="/departments/:departmentId" element={<DepartmentDetail />} />
           <Route path="/semesters/:semesterId/subjects" element={<SemesterSubjects />} />

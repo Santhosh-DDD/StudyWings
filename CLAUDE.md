@@ -125,4 +125,4 @@ supabase/
 - Do not claim checks passed unless they were actually run.
 
 ## Current phase
-Session 8 — admin approval queue
+Session 9 — home, about, contact and search

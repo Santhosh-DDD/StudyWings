@@ -1,8 +1,9 @@
-import { Menu, X } from 'lucide-react'
+import { Menu, Search, X } from 'lucide-react'
 import { Suspense, useEffect, useState } from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import { BrandLogo } from '../components/BrandLogo'
 import PageLoader from '../components/PageLoader'
+import { SearchBar } from '../components/SearchBar'
 import { buttonClasses } from '../components/ui'
 import { homePathFor, useAuth } from '../hooks/useAuth'
 import { cn } from '../lib/cn'
@@ -13,6 +14,8 @@ const CURRENT_YEAR = new Date().getFullYear()
 export default function PublicLayout() {
   const { session, role, loading } = useAuth()
   const [menuOpen, setMenuOpen] = useState(false)
+  // Between lg and xl the header has no room for the full search box.
+  const [searchOpen, setSearchOpen] = useState(false)
   const close = () => setMenuOpen(false)
 
   useEffect(() => {
@@ -73,6 +76,18 @@ export default function PublicLayout() {
             </ul>
           </nav>
 
+          <SearchBar className="hidden w-64 xl:block" />
+          <button
+            type="button"
+            onClick={() => setSearchOpen((o) => !o)}
+            aria-expanded={searchOpen}
+            aria-controls="header-search"
+            aria-label={searchOpen ? 'Close search' : 'Search'}
+            className="focus-ring hidden size-11 items-center justify-center rounded-control text-fg-muted hover:bg-surface-sunken lg:inline-flex xl:hidden"
+          >
+            {searchOpen ? <X className="size-5" aria-hidden="true" /> : <Search className="size-5" aria-hidden="true" />}
+          </button>
+
           <div className="hidden items-center gap-2 lg:flex">{authActions}</div>
 
           <button
@@ -87,8 +102,15 @@ export default function PublicLayout() {
           </button>
         </div>
 
+        {searchOpen && (
+          <div id="header-search" className="hidden border-t border-border bg-surface px-4 py-3 lg:block xl:hidden">
+            <SearchBar className="mx-auto max-w-2xl" onNavigate={() => setSearchOpen(false)} />
+          </div>
+        )}
+
         {menuOpen && (
           <div id="mobile-menu" className="border-t border-border bg-surface px-4 pt-2 pb-4 lg:hidden">
+            <SearchBar className="mb-2 xl:hidden" onNavigate={close} />
             <nav aria-label="Main mobile">
               <ul className="space-y-0.5">
                 {publicNav.map(({ to, label, icon: Icon, end }) => (
