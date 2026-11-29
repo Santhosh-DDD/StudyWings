@@ -960,6 +960,10 @@ export type Database = {
         }
         Returns: undefined
       }
+      record_resource_view: {
+        Args: { p_resource_id: string }
+        Returns: undefined
+      }
       reorder_unit_topics: {
         Args: { p_ordered_ids: string[]; p_unit_id: string }
         Returns: undefined

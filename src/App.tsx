@@ -19,6 +19,7 @@ const DepartmentDetail = lazy(() => import('./pages/DepartmentDetail'))
 const SemesterSubjects = lazy(() => import('./pages/SemesterSubjects'))
 const SubjectDetail = lazy(() => import('./pages/SubjectDetail'))
 const BrowseResources = lazy(() => import('./pages/BrowseResources'))
+const ResourceView = lazy(() => import('./pages/ResourceView'))
 
 const AdminDepartments = lazy(() => import('./pages/admin/Departments'))
 const AdminRegulations = lazy(() => import('./pages/admin/Regulations'))
@@ -44,7 +45,7 @@ export default function App() {
           <Route path="/semesters/:semesterId/subjects" element={<SemesterSubjects />} />
           <Route path="/subjects/:subjectId" element={<SubjectDetail />} />
           <Route path="/browse" element={<BrowseResources />} />
-          <Route path="/resource/:id" element={<Placeholder title="Resource" session={6} />} />
+          <Route path="/resource/:id" element={<ResourceView />} />
         </Route>
 
         {/* Auth (standalone screens) */}
@@ -64,19 +65,10 @@ export default function App() {
             <Route path="/my-reports" element={<Placeholder title="My reports" session={14} />} />
 
             <Route element={<ProtectedRoute allow={CONTRIBUTOR} />}>
-              <Route
-                path="/contributor"
-                element={<Placeholder title="Contributor dashboard" session={7} showAccount />}
-              />
+              <Route path="/contributor" element={<Placeholder title="Contributor dashboard" session={7} showAccount />} />
               <Route path="/contributor/upload" element={<Placeholder title="Upload resource" session={7} />} />
-              <Route
-                path="/contributor/submissions"
-                element={<Placeholder title="My submissions" session={7} />}
-              />
-              <Route
-                path="/contributor/submissions/:id"
-                element={<Placeholder title="Submission detail" session={7} />}
-              />
+              <Route path="/contributor/submissions" element={<Placeholder title="My submissions" session={7} />} />
+              <Route path="/contributor/submissions/:id" element={<Placeholder title="Submission detail" session={7} />} />
             </Route>
 
             <Route element={<ProtectedRoute allow={ADMIN} />}>

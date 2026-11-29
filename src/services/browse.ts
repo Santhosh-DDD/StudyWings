@@ -274,3 +274,42 @@ export async function listResources(f: ResourceFilters): Promise<Paged<ResourceS
     total: count ?? 0,
   }
 }
+
+// ---------------------------------------------------------------------------
+// Single resource (published, non-deleted)
+// ---------------------------------------------------------------------------
+export interface ResourceDetail extends ResourceSummary {
+  unit: { unit_number: number; title: string } | null
+  semester: { id: string; number: number }
+  department: { id: string; code: string; name: string }
+}
+
+export async function getResourceDetail(id: string): Promise<ResourceDetail | null> {
+  if (!isUuid(id)) return null
+  const { data, error } = await supabase
+    .from('resources')
+    .select(
+      'id, title, description, resource_type, file_size_bytes, allow_download, published_at, unit_id, units(unit_number, title), subjects!inner(id, code, name, semesters!inner(id, number, regulations!inner(departments!inner(id, code, name))))',
+    )
+    .eq('id', id)
+    .is('deleted_at', null)
+    .maybeSingle()
+  if (error) fail(error, 'the resource')
+  if (!data) return null
+  const sem = data.subjects.semesters
+  const dept = sem.regulations.departments
+  return {
+    id: data.id,
+    title: data.title,
+    description: data.description,
+    resource_type: isResourceType(data.resource_type) ? data.resource_type : 'notes',
+    file_size_bytes: data.file_size_bytes,
+    allow_download: data.allow_download,
+    published_at: data.published_at,
+    unit_id: data.unit_id,
+    subject: { id: data.subjects.id, code: data.subjects.code, name: data.subjects.name },
+    unit: data.units ? { unit_number: data.units.unit_number, title: data.units.title } : null,
+    semester: { id: sem.id, number: sem.number },
+    department: { id: dept.id, code: dept.code, name: dept.name },
+  }
+}
