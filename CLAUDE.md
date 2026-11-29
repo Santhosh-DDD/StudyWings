@@ -125,4 +125,4 @@ supabase/
 - Do not claim checks passed unless they were actually run.
 
 ## Current phase
-Session 2 — types, Supabase client and authentication
+Session 3 — design system and layouts

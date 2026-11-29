@@ -1,7 +1,9 @@
 import { BookOpen, Upload } from 'lucide-react'
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { buttonClasses, Textarea } from '../../components/ui'
 import { homePathFor, useAuth } from '../../hooks/useAuth'
+import { cn } from '../../lib/cn'
 import { fieldErrors, registerSchema } from '../../lib/authSchemas'
 import { AuthShell, Field, FormAlert, PasswordField, SubmitButton, textLink } from './AuthShell'
 
@@ -72,14 +74,14 @@ export default function Register() {
             </p>
           </FormAlert>
           {done.contributor && (
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-fg-muted">
               Your contributor request will be <span className="font-medium">pending review</span> by an administrator.
               You will have student access until it is approved, and you can check its status on your dashboard.
             </p>
           )}
           <Link
             to="/login"
-            className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-indigo-600 px-4 font-medium text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+            className={buttonClasses('primary', 'md', true)}
           >
             Go to sign in
           </Link>
@@ -105,7 +107,7 @@ export default function Register() {
         {formError && <FormAlert tone="error">{formError}</FormAlert>}
 
         <fieldset>
-          <legend className="text-sm font-medium text-slate-800">I want to</legend>
+          <legend className="text-sm font-medium text-fg">I want to</legend>
           <div className="mt-2 grid gap-2 sm:grid-cols-2">
             <AccountOption
               value="student"
@@ -168,25 +170,18 @@ export default function Register() {
         />
 
         {accountType === 'contributor' && (
-          <div className="space-y-1">
-            <label htmlFor="contributorMessage" className="block text-sm font-medium text-slate-800">
-              Why would you like to contribute? <span className="font-normal text-slate-500">(optional)</span>
-            </label>
-            <textarea
-              id="contributorMessage"
-              rows={3}
-              maxLength={1000}
-              value={contributorMessage}
-              onChange={(e) => setContributorMessage(e.target.value)}
-              aria-invalid={errors.contributorMessage ? true : undefined}
-              aria-describedby="contributorMessage-hint"
-              className="block w-full rounded-lg border border-slate-300 px-3 py-2 text-base focus:border-indigo-500 focus:outline-2 focus:outline-indigo-200"
-            />
-            <p id="contributorMessage-hint" className={`text-sm ${errors.contributorMessage ? 'text-red-700' : 'text-slate-500'}`}>
-              {errors.contributorMessage ??
-                'You start with a student account. An administrator reviews your request before upload access is granted.'}
-            </p>
-          </div>
+          <Textarea
+            id="contributorMessage"
+            label="Why would you like to contribute?"
+            optional
+            rows={3}
+            maxLength={1000}
+            showCount
+            value={contributorMessage}
+            onChange={(e) => setContributorMessage(e.target.value)}
+            error={errors.contributorMessage}
+            hint="You start with a student account. An administrator reviews your request before upload access is granted."
+          />
         )}
 
         <SubmitButton loading={submitting}>{submitting ? 'Creating account…' : 'Create account'}</SubmitButton>
@@ -213,7 +208,10 @@ function AccountOption({
   const checked = value === current
   return (
     <label
-      className={`flex min-h-11 cursor-pointer gap-3 rounded-lg border p-3 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-indigo-600 ${checked ? 'border-indigo-500 bg-indigo-50' : 'border-slate-300 hover:bg-slate-50'}`}
+      className={cn(
+        'flex min-h-11 cursor-pointer gap-3 rounded-control border p-3 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary-600',
+        checked ? 'border-primary-500 bg-primary-50' : 'border-border-strong hover:bg-surface-muted',
+      )}
     >
       <input
         type="radio"
@@ -223,10 +221,10 @@ function AccountOption({
         onChange={() => onChange(value)}
         className="sr-only"
       />
-      <span className={checked ? 'text-indigo-700' : 'text-slate-500'}>{icon}</span>
+      <span className={checked ? 'text-primary-700' : 'text-fg-subtle'}>{icon}</span>
       <span>
-        <span className="block font-medium text-slate-900">{title}</span>
-        <span className="block text-sm text-slate-600">{description}</span>
+        <span className="block font-medium text-fg">{title}</span>
+        <span className="block text-sm text-fg-muted">{description}</span>
       </span>
     </label>
   )

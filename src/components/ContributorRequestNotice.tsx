@@ -1,7 +1,9 @@
-import { CheckCircle2, Clock, Loader2, XCircle } from 'lucide-react'
-import { useId, useState, type FormEvent, type ReactNode } from 'react'
-import { contributorRequestSchema, fieldErrors } from '../lib/authSchemas'
+import { CheckCircle2, Clock, XCircle } from 'lucide-react'
+import { useState, type FormEvent, type ReactNode } from 'react'
 import { useAuth } from '../hooks/useAuth'
+import { contributorRequestSchema, fieldErrors } from '../lib/authSchemas'
+import { cn } from '../lib/cn'
+import { Button, Textarea } from './ui'
 
 /** Shows the signed-in user's contributor request status and lets students (re)apply. */
 export default function ContributorRequestNotice() {
@@ -49,13 +51,9 @@ export default function ContributorRequestNotice() {
       {open ? (
         <RequestForm onDone={() => setOpen(false)} />
       ) : (
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          className="inline-flex min-h-11 items-center rounded-lg border border-slate-300 bg-white px-4 font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-        >
+        <Button variant="secondary" onClick={() => setOpen(true)}>
           {rejected ? 'Submit a new contributor request' : 'Request contributor access'}
-        </button>
+        </Button>
       )}
     </div>
   )
@@ -63,9 +61,8 @@ export default function ContributorRequestNotice() {
 
 function RequestForm({ onDone }: { onDone: () => void }) {
   const { requestContributorAccess } = useAuth()
-  const id = useId()
   const [message, setMessage] = useState('')
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<string | undefined>()
   const [submitting, setSubmitting] = useState(false)
 
   async function handleSubmit(e: FormEvent) {
@@ -77,7 +74,7 @@ function RequestForm({ onDone }: { onDone: () => void }) {
       return
     }
     setSubmitting(true)
-    setError(null)
+    setError(undefined)
     const res = await requestContributorAccess(parsed.data.message)
     setSubmitting(false)
     if (res.error) setError(res.error)
@@ -85,64 +82,38 @@ function RequestForm({ onDone }: { onDone: () => void }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-3 rounded-xl border border-slate-200 bg-white p-4">
-      <label htmlFor={`${id}-msg`} className="block text-sm font-medium text-slate-800">
-        Why would you like to contribute? <span className="font-normal text-slate-500">(optional)</span>
-      </label>
-      <textarea
-        id={`${id}-msg`}
+    <form onSubmit={handleSubmit} noValidate className="space-y-3 rounded-card border border-border bg-surface p-4">
+      <Textarea
+        label="Why would you like to contribute?"
+        optional
         value={message}
         onChange={(e) => setMessage(e.target.value)}
         rows={3}
         maxLength={1000}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error ? `${id}-err` : undefined}
-        className="block w-full rounded-lg border border-slate-300 px-3 py-2 text-base focus:border-indigo-500 focus:outline-2 focus:outline-indigo-200"
+        showCount
+        error={error}
       />
-      {error && (
-        <p id={`${id}-err`} role="alert" className="text-sm text-red-700">
-          {error}
-        </p>
-      )}
       <div className="flex flex-col gap-2 sm:flex-row">
-        <button
-          type="submit"
-          disabled={submitting}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 font-medium text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-        >
-          {submitting && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
+        <Button type="submit" loading={submitting}>
           {submitting ? 'Submitting…' : 'Submit request'}
-        </button>
-        <button
-          type="button"
-          onClick={onDone}
-          disabled={submitting}
-          className="inline-flex min-h-11 items-center justify-center rounded-lg px-4 font-medium text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-        >
+        </Button>
+        <Button variant="ghost" onClick={onDone} disabled={submitting}>
           Cancel
-        </button>
+        </Button>
       </div>
     </form>
   )
 }
 
 const tones = {
-  info: 'border-sky-200 bg-sky-50 text-sky-900',
-  success: 'border-emerald-200 bg-emerald-50 text-emerald-900',
-  danger: 'border-red-200 bg-red-50 text-red-900',
+  info: 'border-info-200 bg-info-50 text-info-900',
+  success: 'border-success-200 bg-success-50 text-success-900',
+  danger: 'border-danger-200 bg-danger-50 text-danger-900',
 } as const
 
-function Banner({
-  tone,
-  icon,
-  children,
-}: {
-  tone: keyof typeof tones
-  icon: ReactNode
-  children: ReactNode
-}) {
+function Banner({ tone, icon, children }: { tone: keyof typeof tones; icon: ReactNode; children: ReactNode }) {
   return (
-    <div role="status" className={`flex gap-3 rounded-xl border p-4 text-sm ${tones[tone]}`}>
+    <div role="status" className={cn('flex gap-3 rounded-card border p-4 text-sm', tones[tone])}>
       {icon}
       <div className="space-y-1">{children}</div>
     </div>

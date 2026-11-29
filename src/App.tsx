@@ -3,6 +3,9 @@ import { Route, Routes } from 'react-router-dom'
 import PageLoader from './components/PageLoader'
 import ProtectedRoute from './components/ProtectedRoute'
 
+const PublicLayout = lazy(() => import('./layouts/PublicLayout'))
+const DashboardLayout = lazy(() => import('./layouts/DashboardLayout'))
+
 const Login = lazy(() => import('./pages/auth/Login'))
 const Register = lazy(() => import('./pages/auth/Register'))
 const ForgotPassword = lazy(() => import('./pages/auth/ForgotPassword'))
@@ -19,64 +22,69 @@ export default function App() {
   return (
     <Suspense fallback={<PageLoader />}>
       <Routes>
-        {/* Public */}
-        <Route path="/" element={<Placeholder title="Home" session={9} />} />
-        <Route path="/about" element={<Placeholder title="About" session={9} />} />
-        <Route path="/contact" element={<Placeholder title="Contact" session={9} />} />
-        <Route path="/departments" element={<Placeholder title="Departments" session={5} />} />
-        <Route path="/departments/:departmentId" element={<Placeholder title="Department" session={5} />} />
-        <Route
-          path="/semesters/:semesterId/subjects"
-          element={<Placeholder title="Semester subjects" session={5} />}
-        />
-        <Route path="/subjects/:subjectId" element={<Placeholder title="Subject" session={5} />} />
-        <Route path="/browse" element={<Placeholder title="Browse resources" session={5} />} />
-        <Route path="/resource/:id" element={<Placeholder title="Resource" session={6} />} />
+        {/* Public pages */}
+        <Route element={<PublicLayout />}>
+          <Route path="/" element={<Placeholder title="Home" session={9} />} />
+          <Route path="/about" element={<Placeholder title="About" session={9} />} />
+          <Route path="/contact" element={<Placeholder title="Contact" session={9} />} />
+          <Route path="/departments" element={<Placeholder title="Departments" session={5} />} />
+          <Route path="/departments/:departmentId" element={<Placeholder title="Department" session={5} />} />
+          <Route
+            path="/semesters/:semesterId/subjects"
+            element={<Placeholder title="Semester subjects" session={5} />}
+          />
+          <Route path="/subjects/:subjectId" element={<Placeholder title="Subject" session={5} />} />
+          <Route path="/browse" element={<Placeholder title="Browse resources" session={5} />} />
+          <Route path="/resource/:id" element={<Placeholder title="Resource" session={6} />} />
+        </Route>
 
-        {/* Auth */}
+        {/* Auth (standalone screens) */}
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password" element={<ResetPassword />} />
 
-        {/* Any signed-in user */}
+        {/* Signed-in area */}
         <Route element={<ProtectedRoute allow={STUDENT} />}>
-          <Route path="/dashboard" element={<Placeholder title="Student dashboard" session={10} showAccount />} />
-          <Route path="/profile" element={<Placeholder title="Profile" session={10} showAccount />} />
-          <Route path="/practice" element={<Placeholder title="AI practice" session={12} />} />
-          <Route path="/bookmarks" element={<Placeholder title="Bookmarks" session={13} />} />
-          <Route path="/recent" element={<Placeholder title="Recently viewed" session={13} />} />
-          <Route path="/my-reports" element={<Placeholder title="My reports" session={14} />} />
-        </Route>
+          <Route element={<DashboardLayout />}>
+            <Route path="/dashboard" element={<Placeholder title="Student dashboard" session={10} showAccount />} />
+            <Route path="/profile" element={<Placeholder title="Profile" session={10} showAccount />} />
+            <Route path="/practice" element={<Placeholder title="AI practice" session={12} />} />
+            <Route path="/bookmarks" element={<Placeholder title="Bookmarks" session={13} />} />
+            <Route path="/recent" element={<Placeholder title="Recently viewed" session={13} />} />
+            <Route path="/my-reports" element={<Placeholder title="My reports" session={14} />} />
 
-        {/* Approved contributors */}
-        <Route element={<ProtectedRoute allow={CONTRIBUTOR} />}>
-          <Route
-            path="/contributor"
-            element={<Placeholder title="Contributor dashboard" session={7} showAccount />}
-          />
-          <Route path="/contributor/upload" element={<Placeholder title="Upload resource" session={7} />} />
-          <Route path="/contributor/submissions" element={<Placeholder title="My submissions" session={7} />} />
-          <Route
-            path="/contributor/submissions/:id"
-            element={<Placeholder title="Submission detail" session={7} />}
-          />
-        </Route>
+            <Route element={<ProtectedRoute allow={CONTRIBUTOR} />}>
+              <Route
+                path="/contributor"
+                element={<Placeholder title="Contributor dashboard" session={7} showAccount />}
+              />
+              <Route path="/contributor/upload" element={<Placeholder title="Upload resource" session={7} />} />
+              <Route
+                path="/contributor/submissions"
+                element={<Placeholder title="My submissions" session={7} />}
+              />
+              <Route
+                path="/contributor/submissions/:id"
+                element={<Placeholder title="Submission detail" session={7} />}
+              />
+            </Route>
 
-        {/* Admins */}
-        <Route element={<ProtectedRoute allow={ADMIN} />}>
-          <Route path="/admin" element={<Placeholder title="Admin dashboard" session={15} showAccount />} />
-          <Route path="/admin/departments" element={<Placeholder title="Departments" session={4} />} />
-          <Route path="/admin/regulations" element={<Placeholder title="Regulations" session={4} />} />
-          <Route path="/admin/semesters" element={<Placeholder title="Semesters" session={4} />} />
-          <Route path="/admin/subjects" element={<Placeholder title="Subjects" session={4} />} />
-          <Route path="/admin/units" element={<Placeholder title="Units and topics" session={4} />} />
-          <Route path="/admin/approvals" element={<Placeholder title="Pending approvals" session={8} />} />
-          <Route path="/admin/resources" element={<Placeholder title="Resources" session={8} />} />
-          <Route path="/admin/reports" element={<Placeholder title="Reports" session={14} />} />
-          <Route path="/admin/users" element={<Placeholder title="Users" session={15} />} />
-          <Route path="/admin/ai-usage" element={<Placeholder title="AI usage" session={15} />} />
-          <Route path="/admin/settings" element={<Placeholder title="Settings" session={15} />} />
+            <Route element={<ProtectedRoute allow={ADMIN} />}>
+              <Route path="/admin" element={<Placeholder title="Admin dashboard" session={15} showAccount />} />
+              <Route path="/admin/departments" element={<Placeholder title="Departments" session={4} />} />
+              <Route path="/admin/regulations" element={<Placeholder title="Regulations" session={4} />} />
+              <Route path="/admin/semesters" element={<Placeholder title="Semesters" session={4} />} />
+              <Route path="/admin/subjects" element={<Placeholder title="Subjects" session={4} />} />
+              <Route path="/admin/units" element={<Placeholder title="Units and topics" session={4} />} />
+              <Route path="/admin/approvals" element={<Placeholder title="Pending approvals" session={8} />} />
+              <Route path="/admin/resources" element={<Placeholder title="Resources" session={8} />} />
+              <Route path="/admin/reports" element={<Placeholder title="Reports" session={14} />} />
+              <Route path="/admin/users" element={<Placeholder title="Users" session={15} />} />
+              <Route path="/admin/ai-usage" element={<Placeholder title="AI usage" session={15} />} />
+              <Route path="/admin/settings" element={<Placeholder title="Settings" session={15} />} />
+            </Route>
+          </Route>
         </Route>
 
         <Route path="*" element={<NotFound />} />

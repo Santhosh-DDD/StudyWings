@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import PageLoader from '../../components/PageLoader'
+import { buttonClasses } from '../../components/ui'
 import { homePathFor, useAuth } from '../../hooks/useAuth'
 import { fieldErrors, resetPasswordSchema } from '../../lib/authSchemas'
 import { AuthShell, FormAlert, PasswordField, SubmitButton, textLink } from './AuthShell'
@@ -64,7 +65,7 @@ export default function ResetPassword() {
           </FormAlert>
           <Link
             to={homePathFor(role)}
-            className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-indigo-600 px-4 font-medium text-white hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+            className={buttonClasses('primary', 'md', true)}
           >
             Continue to StudyWings
           </Link>
