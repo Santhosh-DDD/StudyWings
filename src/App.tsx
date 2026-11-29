@@ -14,6 +14,12 @@ const NotFound = lazy(() => import('./pages/NotFound'))
 // TEMPORARY: replaced page by page in later sessions.
 const Placeholder = lazy(() => import('./pages/Placeholder'))
 
+const Departments = lazy(() => import('./pages/Departments'))
+const DepartmentDetail = lazy(() => import('./pages/DepartmentDetail'))
+const SemesterSubjects = lazy(() => import('./pages/SemesterSubjects'))
+const SubjectDetail = lazy(() => import('./pages/SubjectDetail'))
+const BrowseResources = lazy(() => import('./pages/BrowseResources'))
+
 const AdminDepartments = lazy(() => import('./pages/admin/Departments'))
 const AdminRegulations = lazy(() => import('./pages/admin/Regulations'))
 const AdminSemesters = lazy(() => import('./pages/admin/Semesters'))
@@ -33,11 +39,11 @@ export default function App() {
           <Route path="/" element={<Placeholder title="Home" session={9} />} />
           <Route path="/about" element={<Placeholder title="About" session={9} />} />
           <Route path="/contact" element={<Placeholder title="Contact" session={9} />} />
-          <Route path="/departments" element={<Placeholder title="Departments" session={5} />} />
-          <Route path="/departments/:departmentId" element={<Placeholder title="Department" session={5} />} />
-          <Route path="/semesters/:semesterId/subjects" element={<Placeholder title="Semester subjects" session={5} />} />
-          <Route path="/subjects/:subjectId" element={<Placeholder title="Subject" session={5} />} />
-          <Route path="/browse" element={<Placeholder title="Browse resources" session={5} />} />
+          <Route path="/departments" element={<Departments />} />
+          <Route path="/departments/:departmentId" element={<DepartmentDetail />} />
+          <Route path="/semesters/:semesterId/subjects" element={<SemesterSubjects />} />
+          <Route path="/subjects/:subjectId" element={<SubjectDetail />} />
+          <Route path="/browse" element={<BrowseResources />} />
           <Route path="/resource/:id" element={<Placeholder title="Resource" session={6} />} />
         </Route>
 

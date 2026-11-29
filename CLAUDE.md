@@ -125,4 +125,4 @@ supabase/
 - Do not claim checks passed unless they were actually run.
 
 ## Current phase
-Session 3 — design system and layouts
+Session 5 — public browsing and subject pages
