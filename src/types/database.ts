@@ -948,6 +948,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      approve_submission: {
+        Args: { p_allow_download?: boolean; p_submission_id: string }
+        Returns: string
+      }
       is_admin: { Args: never; Returns: boolean }
       is_contributor: { Args: never; Returns: boolean }
       log_admin_action: {
@@ -964,6 +968,10 @@ export type Database = {
         Args: { p_resource_id: string }
         Returns: undefined
       }
+      reject_submission: {
+        Args: { p_reason: string; p_submission_id: string }
+        Returns: undefined
+      }
       reorder_unit_topics: {
         Args: { p_ordered_ids: string[]; p_unit_id: string }
         Returns: undefined
@@ -971,6 +979,16 @@ export type Database = {
       review_contributor_request: {
         Args: { p_approve: boolean; p_reason?: string; p_request_id: string }
         Returns: undefined
+      }
+      storage_reconciliation_report: {
+        Args: never
+        Returns: {
+          created_at: string
+          detail: string
+          kind: string
+          ref_id: string
+          storage_path: string
+        }[]
       }
     }
     Enums: {

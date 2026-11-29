@@ -203,6 +203,10 @@ export function PdfViewer({ data, title, onRetry }: PdfViewerProps) {
           </div>
         ) : (
           <Document
+            // react-pdf 11 suspends by default and caches by `file` identity. A
+            // suspended first mount discards this component's state, recreating
+            // `file` and looping forever. Use effect-based loading instead.
+            suspense={false}
             file={file}
             onLoadSuccess={({ numPages: n }) => {
               setNumPages(n)
@@ -216,6 +220,7 @@ export function PdfViewer({ data, title, onRetry }: PdfViewerProps) {
             {numPages > 0 && pageWidth && (
               <Page
                 key={page}
+                suspense={false}
                 pageNumber={page}
                 width={pageWidth}
                 loading={<ViewerSkeleton label={`Rendering page ${page}…`} />}

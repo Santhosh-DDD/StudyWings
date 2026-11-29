@@ -31,6 +31,8 @@ const AdminRegulations = lazy(() => import('./pages/admin/Regulations'))
 const AdminSemesters = lazy(() => import('./pages/admin/Semesters'))
 const AdminSubjects = lazy(() => import('./pages/admin/Subjects'))
 const AdminUnits = lazy(() => import('./pages/admin/Units'))
+const AdminPendingApprovals = lazy(() => import('./pages/admin/PendingApprovals'))
+const AdminResources = lazy(() => import('./pages/admin/Resources'))
 
 const STUDENT = ['student', 'contributor', 'admin'] as const
 const CONTRIBUTOR = ['contributor', 'admin'] as const
@@ -83,8 +85,8 @@ export default function App() {
               <Route path="/admin/semesters" element={<AdminSemesters />} />
               <Route path="/admin/subjects" element={<AdminSubjects />} />
               <Route path="/admin/units" element={<AdminUnits />} />
-              <Route path="/admin/approvals" element={<Placeholder title="Pending approvals" session={8} />} />
-              <Route path="/admin/resources" element={<Placeholder title="Resources" session={8} />} />
+              <Route path="/admin/approvals" element={<AdminPendingApprovals />} />
+              <Route path="/admin/resources" element={<AdminResources />} />
               <Route path="/admin/reports" element={<Placeholder title="Reports" session={14} />} />
               <Route path="/admin/users" element={<Placeholder title="Users" session={15} />} />
               <Route path="/admin/ai-usage" element={<Placeholder title="AI usage" session={15} />} />
