@@ -1,4 +1,6 @@
 import {
+  Bookmark,
+  Clock,
   BookOpen,
   Building2,
   CalendarRange,
@@ -41,7 +43,7 @@ export const publicNav: NavItem[] = [
 
 /*
  * Only pages that work are linked. Later sessions add:
- * bookmarks and recently viewed (13), my reports / admin reports (14),
+ * my reports / admin reports (14),
  * admin overview, users, AI usage and settings (15).
  */
 const studentSection: NavSection = {
@@ -50,6 +52,8 @@ const studentSection: NavSection = {
     { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { to: '/browse', label: 'Browse resources', icon: Search },
     { to: '/practice', label: 'AI practice', icon: Sparkles },
+    { to: '/bookmarks', label: 'Bookmarks', icon: Bookmark },
+    { to: '/recent', label: 'Recently viewed', icon: Clock },
     { to: '/profile', label: 'Profile', icon: User },
   ],
 }

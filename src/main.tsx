@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 import App from './App.tsx'
 import { ToastProvider } from './components/ui'
 import { AuthProvider } from './context/AuthContext'
+import { BookmarksProvider } from './context/BookmarksContext'
 import './index.css'
 
 createRoot(document.getElementById('root')!).render(
@@ -11,7 +12,9 @@ createRoot(document.getElementById('root')!).render(
     <BrowserRouter>
       <AuthProvider>
         <ToastProvider>
-          <App />
+          <BookmarksProvider>
+            <App />
+          </BookmarksProvider>
         </ToastProvider>
       </AuthProvider>
     </BrowserRouter>

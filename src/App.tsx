@@ -27,6 +27,8 @@ const ResourceView = lazy(() => import('./pages/ResourceView'))
 const StudentDashboard = lazy(() => import('./pages/student/Dashboard'))
 const Profile = lazy(() => import('./pages/student/Profile'))
 const Practice = lazy(() => import('./pages/student/Practice'))
+const Bookmarks = lazy(() => import('./pages/student/Bookmarks'))
+const RecentlyViewed = lazy(() => import('./pages/student/RecentlyViewed'))
 
 const ContributorDashboard = lazy(() => import('./pages/contributor/Dashboard'))
 const UploadResource = lazy(() => import('./pages/contributor/UploadResource'))
@@ -74,8 +76,8 @@ export default function App() {
             <Route path="/dashboard" element={<StudentDashboard />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/practice" element={<Practice />} />
-            <Route path="/bookmarks" element={<Placeholder title="Bookmarks" session={13} />} />
-            <Route path="/recent" element={<Placeholder title="Recently viewed" session={13} />} />
+            <Route path="/bookmarks" element={<Bookmarks />} />
+            <Route path="/recent" element={<RecentlyViewed />} />
             <Route path="/my-reports" element={<Placeholder title="My reports" session={14} />} />
 
             <Route element={<ProtectedRoute allow={CONTRIBUTOR} />}>

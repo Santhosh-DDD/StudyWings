@@ -1,6 +1,7 @@
 import { BookOpen, FileQuestion, FileText, ListTree, Sparkles } from 'lucide-react'
 import { useCallback } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { BookmarkButton } from '../components/BookmarkButton'
 import { ErrorState } from '../components/ErrorState'
 import { SubjectPractice } from '../components/practice/SubjectPractice'
 import { PublicPage } from '../components/PublicPage'
@@ -113,7 +114,7 @@ function SubjectView({ subject: s }: { subject: Subject }) {
             </dl>
             {s.description && <p className="mt-3 max-w-3xl text-fg-muted">{s.description}</p>}
           </div>
-          {/* Bookmark control goes here in Session 13. */}
+          <BookmarkButton target="subject" id={s.id} label={`${s.code} ${s.name}`} showText className="self-start border border-border px-3" />
         </div>
       </Card>
 

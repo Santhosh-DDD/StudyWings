@@ -67,6 +67,13 @@ export async function listRecentlyViewed(limit = 8): Promise<RecentlyViewedItem[
   return items
 }
 
+/** Clears the user's own viewing history (RLS: delete own rows only). */
+export async function clearRecentlyViewed(): Promise<void> {
+  const userId = await currentUserId()
+  const { error } = await supabase.from('recently_viewed').delete().eq('user_id', userId)
+  if (error) fail(error.message, 'clear your history')
+}
+
 export const profileNameSchema = z.object({
   fullName: z.string().trim().min(2, 'Enter your full name.').max(120, 'Use at most 120 characters.'),
 })

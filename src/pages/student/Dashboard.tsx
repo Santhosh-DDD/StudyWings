@@ -164,9 +164,16 @@ function RecentlyViewed() {
 
   return (
     <section aria-labelledby="recent-heading" className="space-y-3">
-      <h2 id="recent-heading" className="text-lg font-semibold text-fg">
-        Recently viewed
-      </h2>
+      <div className="flex items-center justify-between gap-2">
+        <h2 id="recent-heading" className="text-lg font-semibold text-fg">
+          Recently viewed
+        </h2>
+        {recent.data && recent.data.length > 0 && (
+          <Link to="/recent" className="focus-ring inline-flex min-h-11 items-center rounded text-sm font-medium text-primary-700 hover:underline">
+            View all
+          </Link>
+        )}
+      </div>
       {recent.error ? (
         <ErrorState message={recent.error} onRetry={recent.reload} />
       ) : !recent.data ? (

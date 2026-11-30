@@ -1,8 +1,8 @@
 import { Download, Eye, FileText } from 'lucide-react'
-import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { formatBytes } from '../lib/format'
 import { RESOURCE_TYPE_LABELS, type ResourceSummary } from '../services/browse'
+import { BookmarkButton } from './BookmarkButton'
 import { Badge, buttonClasses, Card, type BadgeTone } from './ui'
 
 const typeTone: Record<ResourceSummary['resource_type'], BadgeTone> = {
@@ -17,15 +17,13 @@ interface ResourceCardProps {
   resource: ResourceSummary
   /** Show the subject code/name (useful in cross-subject lists). */
   showSubject?: boolean
-  /** Reserved slot for a bookmark control (added in a later session). */
-  headerAction?: ReactNode
 }
 
 /**
  * Published resource summary. "View" opens the resource page; downloading is
  * offered there and enforced server-side via signed URLs.
  */
-export function ResourceCard({ resource, showSubject = false, headerAction }: ResourceCardProps) {
+export function ResourceCard({ resource, showSubject = false }: ResourceCardProps) {
   return (
     <Card padding="sm" className="flex h-full flex-col">
       <div className="flex items-start gap-3">
@@ -49,7 +47,7 @@ export function ResourceCard({ resource, showSubject = false, headerAction }: Re
             </p>
           )}
         </div>
-        {headerAction && <div className="shrink-0">{headerAction}</div>}
+        <BookmarkButton target="resource" id={resource.id} label={resource.title} className="-mt-1 -mr-1 shrink-0" />
       </div>
       {resource.description && <p className="mt-2 line-clamp-2 text-sm text-fg-muted">{resource.description}</p>}
       <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-3">

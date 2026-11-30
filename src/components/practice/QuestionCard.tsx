@@ -3,6 +3,7 @@ import { useId, useState, type FormEvent } from 'react'
 import { useAuth } from '../../hooks/useAuth'
 import { cn } from '../../lib/cn'
 import { QUESTION_TYPE_LABELS, reportQuestion, type PracticeQuestion } from '../../services/practice'
+import { BookmarkButton } from '../BookmarkButton'
 import { Badge, Button, Card, Modal, Textarea, useToast, type BadgeTone } from '../ui'
 
 const difficultyTone: Record<PracticeQuestion['difficulty'], BadgeTone> = {
@@ -43,6 +44,7 @@ export function QuestionCard({ question: q, index }: QuestionCardProps) {
           {q.difficulty}
         </Badge>
         <Badge tone="neutral">{QUESTION_TYPE_LABELS[q.question_type]}</Badge>
+        <BookmarkButton target="practice_question" id={q.id} label={`question ${index}`} className="ml-auto" />
       </div>
 
       <p className="text-base font-medium whitespace-pre-line text-fg">{cleanText(q.question)}</p>
