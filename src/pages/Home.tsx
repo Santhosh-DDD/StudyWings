@@ -231,7 +231,7 @@ const FEATURES: { icon: ReactNode; title: string; body: string; to?: string; soo
     icon: <Sparkles />,
     title: 'AI practice questions',
     body: 'Practice questions generated only from your subject’s real unit topics.',
-    soon: true,
+    to: '/practice',
   },
 ]
 

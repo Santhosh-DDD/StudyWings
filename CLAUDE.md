@@ -125,4 +125,4 @@ supabase/
 - Do not claim checks passed unless they were actually run.
 
 ## Current phase
-Session 11 — AI Edge Function
+Session 12 — practice UI

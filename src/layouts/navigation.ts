@@ -11,6 +11,7 @@ import {
   LayoutDashboard,
   ListTree,
   Search,
+  Sparkles,
   Upload,
   User,
   type LucideIcon,
@@ -39,7 +40,7 @@ export const publicNav: NavItem[] = [
 ]
 
 /*
- * Only pages that work are linked. Later sessions add: AI practice (12),
+ * Only pages that work are linked. Later sessions add:
  * bookmarks and recently viewed (13), my reports / admin reports (14),
  * admin overview, users, AI usage and settings (15).
  */
@@ -48,6 +49,7 @@ const studentSection: NavSection = {
   items: [
     { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { to: '/browse', label: 'Browse resources', icon: Search },
+    { to: '/practice', label: 'AI practice', icon: Sparkles },
     { to: '/profile', label: 'Profile', icon: User },
   ],
 }

@@ -1,7 +1,8 @@
-import { BookOpen, FileQuestion, FileText, ListTree } from 'lucide-react'
+import { BookOpen, FileQuestion, FileText, ListTree, Sparkles } from 'lucide-react'
 import { useCallback } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { ErrorState } from '../components/ErrorState'
+import { SubjectPractice } from '../components/practice/SubjectPractice'
 import { PublicPage } from '../components/PublicPage'
 import { ResourceCard } from '../components/ResourceCard'
 import { Badge, buttonClasses, Card, EmptyState, Pagination, Skeleton, Tabs } from '../components/ui'
@@ -62,6 +63,8 @@ export default function SubjectDetail() {
 
 function SubjectView({ subject: s }: { subject: Subject }) {
   const syllabus = useAsyncData(`pub-syllabus|${s.id}`, () => listSyllabus(s.id))
+  const [params, setParams] = useSearchParams()
+  const view = params.get('view') === 'practice' ? 'practice' : 'study'
   const deptName = s.department.name ?? s.department.code
 
   return (
@@ -114,8 +117,50 @@ function SubjectView({ subject: s }: { subject: Subject }) {
         </div>
       </Card>
 
-      <SyllabusSection subjectId={s.id} units={syllabus.data} error={syllabus.error} onRetry={syllabus.reload} />
-      <UnitResourcesSection units={syllabus.data} loading={syllabus.loading} />
+      <Tabs
+        label="Subject sections"
+        value={view}
+        onChange={(id) =>
+          setParams(
+            (prev) => {
+              const next = new URLSearchParams(prev)
+              if (id === 'practice') next.set('view', 'practice')
+              else next.delete('view')
+              return next
+            },
+            { replace: true },
+          )
+        }
+        items={[
+          {
+            id: 'study',
+            label: (
+              <>
+                <BookOpen className="size-4" aria-hidden="true" /> Syllabus & resources
+              </>
+            ),
+            content: (
+              <div className="space-y-8">
+                <SyllabusSection subjectId={s.id} units={syllabus.data} error={syllabus.error} onRetry={syllabus.reload} />
+                <UnitResourcesSection units={syllabus.data} loading={syllabus.loading} />
+              </div>
+            ),
+          },
+          {
+            id: 'practice',
+            label: (
+              <>
+                <Sparkles className="size-4" aria-hidden="true" /> AI practice
+              </>
+            ),
+            content: syllabus.error ? (
+              <ErrorState message={syllabus.error} onRetry={syllabus.reload} />
+            ) : (
+              <SubjectPractice units={syllabus.data} />
+            ),
+          },
+        ]}
+      />
     </PublicPage>
   )
 }

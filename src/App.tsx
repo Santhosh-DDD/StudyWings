@@ -26,6 +26,7 @@ const ResourceView = lazy(() => import('./pages/ResourceView'))
 
 const StudentDashboard = lazy(() => import('./pages/student/Dashboard'))
 const Profile = lazy(() => import('./pages/student/Profile'))
+const Practice = lazy(() => import('./pages/student/Practice'))
 
 const ContributorDashboard = lazy(() => import('./pages/contributor/Dashboard'))
 const UploadResource = lazy(() => import('./pages/contributor/UploadResource'))
@@ -72,7 +73,7 @@ export default function App() {
           <Route element={<DashboardLayout />}>
             <Route path="/dashboard" element={<StudentDashboard />} />
             <Route path="/profile" element={<Profile />} />
-            <Route path="/practice" element={<Placeholder title="AI practice" session={12} />} />
+            <Route path="/practice" element={<Practice />} />
             <Route path="/bookmarks" element={<Placeholder title="Bookmarks" session={13} />} />
             <Route path="/recent" element={<Placeholder title="Recently viewed" session={13} />} />
             <Route path="/my-reports" element={<Placeholder title="My reports" session={14} />} />
