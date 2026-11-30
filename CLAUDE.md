@@ -125,4 +125,4 @@ supabase/
 - Do not claim checks passed unless they were actually run.
 
 ## Current phase
-Session 10 — student dashboard and MVP hardening
+Session 11 — AI Edge Function
