@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import PageLoader from './components/PageLoader'
 import ProtectedRoute from './components/ProtectedRoute'
 
@@ -23,6 +23,9 @@ const SemesterSubjects = lazy(() => import('./pages/SemesterSubjects'))
 const SubjectDetail = lazy(() => import('./pages/SubjectDetail'))
 const BrowseResources = lazy(() => import('./pages/BrowseResources'))
 const ResourceView = lazy(() => import('./pages/ResourceView'))
+
+const StudentDashboard = lazy(() => import('./pages/student/Dashboard'))
+const Profile = lazy(() => import('./pages/student/Profile'))
 
 const ContributorDashboard = lazy(() => import('./pages/contributor/Dashboard'))
 const UploadResource = lazy(() => import('./pages/contributor/UploadResource'))
@@ -67,8 +70,8 @@ export default function App() {
         {/* Signed-in area */}
         <Route element={<ProtectedRoute allow={STUDENT} />}>
           <Route element={<DashboardLayout />}>
-            <Route path="/dashboard" element={<Placeholder title="Student dashboard" session={10} showAccount />} />
-            <Route path="/profile" element={<Placeholder title="Profile" session={10} showAccount />} />
+            <Route path="/dashboard" element={<StudentDashboard />} />
+            <Route path="/profile" element={<Profile />} />
             <Route path="/practice" element={<Placeholder title="AI practice" session={12} />} />
             <Route path="/bookmarks" element={<Placeholder title="Bookmarks" session={13} />} />
             <Route path="/recent" element={<Placeholder title="Recently viewed" session={13} />} />
@@ -82,7 +85,8 @@ export default function App() {
             </Route>
 
             <Route element={<ProtectedRoute allow={ADMIN} />}>
-              <Route path="/admin" element={<Placeholder title="Admin dashboard" session={15} showAccount />} />
+              {/* Admin overview arrives in Session 15; until then /admin opens the approval queue. */}
+              <Route path="/admin" element={<Navigate to="/admin/approvals" replace />} />
               <Route path="/admin/departments" element={<AdminDepartments />} />
               <Route path="/admin/regulations" element={<AdminRegulations />} />
               <Route path="/admin/semesters" element={<AdminSemesters />} />

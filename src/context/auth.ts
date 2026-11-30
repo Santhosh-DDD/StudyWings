@@ -37,7 +37,9 @@ export interface AuthContextValue {
   /** True until the session and (if signed in) the profile have loaded. */
   loading: boolean
   profileError: string | null
-  signIn: (email: string, password: string) => Promise<Result>
+  /** `emailNotConfirmed` lets the login screen offer to resend the confirmation email. */
+  signIn: (email: string, password: string) => Promise<Result & { emailNotConfirmed?: boolean }>
+  resendConfirmation: (email: string) => Promise<Result>
   signUp: (input: SignUpInput) => Promise<Result & { needsEmailConfirmation: boolean }>
   signOut: () => Promise<void>
   resetPassword: (email: string) => Promise<Result>

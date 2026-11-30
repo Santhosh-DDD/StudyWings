@@ -18,6 +18,8 @@ interface CatalogFiltersProps {
   onChange: (level: CatalogLevel, value: string) => void
   /** Per-level validation messages (forms). */
   errors?: Partial<Record<CatalogLevel, string>>
+  /** Overrides the default responsive grid classes. */
+  gridClassName?: string
 }
 
 const LABELS: Record<CatalogLevel, string> = {
@@ -29,7 +31,7 @@ const LABELS: Record<CatalogLevel, string> = {
 }
 
 /** Cascading parent selectors: department > regulation > semester > subject. */
-export function CatalogFilters({ depth, selection, onChange, allLabel, errors }: CatalogFiltersProps) {
+export function CatalogFilters({ depth, selection, onChange, allLabel, errors, gridClassName }: CatalogFiltersProps) {
   const departments = useAsyncData('opt-departments', async () =>
     (await departmentOptions()).map((d) => ({ value: d.id, label: `${d.name} (${d.code})` })),
   )
@@ -65,7 +67,7 @@ export function CatalogFilters({ depth, selection, onChange, allLabel, errors }:
   const sources = { department: departments, regulation: regulations, semester: semesters, subject: subjects, unit: units }
 
   return (
-    <div className={depth >= 5 ? 'grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5' : 'grid gap-3 sm:grid-cols-2 lg:grid-cols-4'}>
+    <div className={gridClassName ?? (depth >= 5 ? 'grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5' : 'grid gap-3 sm:grid-cols-2 lg:grid-cols-4')}>
       {CATALOG_LEVELS.slice(0, depth).map((level, i) => {
         const parent = i === 0 ? 'root' : selection[CATALOG_LEVELS[i - 1]]
         const src = sources[level]

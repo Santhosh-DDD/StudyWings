@@ -109,8 +109,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (userId) await loadProfile(userId)
   }, [userId, loadProfile])
 
-  const signIn = useCallback(async (email: string, password: string): Promise<Result> => {
+  const signIn = useCallback(async (email: string, password: string) => {
     const { error } = await supabase.auth.signInWithPassword({ email, password })
+    if (!error) return { error: null }
+    const emailNotConfirmed =
+      error.code === 'email_not_confirmed' || error.message.toLowerCase().includes('email not confirmed')
+    return { error: friendlyAuthError(error.message), emailNotConfirmed }
+  }, [])
+
+  const resendConfirmation = useCallback(async (email: string): Promise<Result> => {
+    const { error } = await supabase.auth.resend({
+      type: 'signup',
+      email,
+      options: { emailRedirectTo: `${window.location.origin}/login` },
+    })
     return { error: error ? friendlyAuthError(error.message) : null }
   }, [])
 
@@ -177,6 +189,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       loading,
       profileError: activeProfileError,
       signIn,
+      resendConfirmation,
       signUp,
       signOut,
       resetPassword,
@@ -191,6 +204,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       loading,
       activeProfileError,
       signIn,
+      resendConfirmation,
       signUp,
       signOut,
       resetPassword,

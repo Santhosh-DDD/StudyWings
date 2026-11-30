@@ -125,4 +125,4 @@ supabase/
 - Do not claim checks passed unless they were actually run.
 
 ## Current phase
-Session 9 — home, about, contact and search
+Session 10 — student dashboard and MVP hardening

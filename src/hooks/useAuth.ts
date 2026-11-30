@@ -9,7 +9,8 @@ export function useAuth(): AuthContextValue {
 
 /** Default landing page for each role. */
 export function homePathFor(role: Role | null): string {
-  if (role === 'admin') return '/admin'
+  // Admin overview is built in Session 15; the approval queue is the working landing page.
+  if (role === 'admin') return '/admin/approvals'
   if (role === 'contributor') return '/contributor'
   return '/dashboard'
 }

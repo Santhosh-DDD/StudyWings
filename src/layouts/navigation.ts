@@ -1,25 +1,18 @@
 import {
-  BarChart3,
-  Bookmark,
   BookOpen,
   Building2,
   CalendarRange,
   CheckSquare,
   ClipboardList,
-  Clock,
   FileStack,
-  Flag,
   FolderUp,
   GraduationCap,
   Layers,
   LayoutDashboard,
   ListTree,
   Search,
-  Settings,
-  Sparkles,
   Upload,
   User,
-  Users,
   type LucideIcon,
 } from 'lucide-react'
 import type { Role } from '../context/auth'
@@ -45,15 +38,16 @@ export const publicNav: NavItem[] = [
   { to: '/contact', label: 'Contact', icon: User },
 ]
 
+/*
+ * Only pages that work are linked. Later sessions add: AI practice (12),
+ * bookmarks and recently viewed (13), my reports / admin reports (14),
+ * admin overview, users, AI usage and settings (15).
+ */
 const studentSection: NavSection = {
   title: 'Study',
   items: [
     { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { to: '/browse', label: 'Browse resources', icon: Search },
-    { to: '/practice', label: 'AI practice', icon: Sparkles },
-    { to: '/bookmarks', label: 'Bookmarks', icon: Bookmark },
-    { to: '/recent', label: 'Recently viewed', icon: Clock },
-    { to: '/my-reports', label: 'My reports', icon: Flag },
     { to: '/profile', label: 'Profile', icon: User },
   ],
 }
@@ -71,11 +65,8 @@ const adminSections: NavSection[] = [
   {
     title: 'Administration',
     items: [
-      { to: '/admin', label: 'Overview', icon: BarChart3, end: true },
       { to: '/admin/approvals', label: 'Pending approvals', icon: CheckSquare },
       { to: '/admin/resources', label: 'Resources', icon: FileStack },
-      { to: '/admin/reports', label: 'Reports', icon: Flag },
-      { to: '/admin/users', label: 'Users', icon: Users },
     ],
   },
   {
@@ -86,13 +77,6 @@ const adminSections: NavSection[] = [
       { to: '/admin/semesters', label: 'Semesters', icon: CalendarRange },
       { to: '/admin/subjects', label: 'Subjects', icon: Layers },
       { to: '/admin/units', label: 'Units & topics', icon: ListTree },
-    ],
-  },
-  {
-    title: 'Platform',
-    items: [
-      { to: '/admin/ai-usage', label: 'AI usage', icon: Sparkles },
-      { to: '/admin/settings', label: 'Settings', icon: Settings },
     ],
   },
 ]
