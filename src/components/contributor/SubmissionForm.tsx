@@ -1,12 +1,14 @@
 import { AlertCircle, FileText } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { CATALOG_LEVELS, type CatalogLevel, type CatalogSelection } from '../../hooks/useCatalogFilters'
+import { useAsyncData } from '../../hooks/useAsyncData'
 import { useFormSubmit } from '../../hooks/useFormSubmit'
 import { formatBytes } from '../../lib/format'
 import { MAX_UPLOAD_BYTES, PDF_MIME } from '../../lib/pdfFile'
 import { submissionSchema, type SubmissionFormValues } from '../../lib/submissionSchemas'
 import { ServiceError } from '../../services/academic'
 import { RESOURCE_TYPE_LABELS, RESOURCE_TYPES, type ResourceType } from '../../services/browse'
+import { getUploadLimitBytes } from '../../services/submissions'
 import { CatalogFilters } from '../CatalogFilters'
 import { Button, FileDropzone, Input, Select, Textarea } from '../ui'
 
@@ -40,6 +42,8 @@ const EMPTY: SubmissionFormValues = {
 
 /** Upload / edit form: metadata, cascading catalog selection, type and PDF file. */
 export function SubmissionForm({ initial, currentFile, submitLabel, onSubmit, onCancel }: SubmissionFormProps) {
+  const uploadLimitQuery = useAsyncData('upload-limit', getUploadLimitBytes)
+  const uploadLimit = uploadLimitQuery.data ?? MAX_UPLOAD_BYTES
   const [values, setValues] = useState<SubmissionFormValues>(initial ?? EMPTY)
   const [file, setFile] = useState<File | null>(null)
   const [progress, setProgress] = useState<number | null>(null)
@@ -156,8 +160,8 @@ export function SubmissionForm({ initial, currentFile, submitLabel, onSubmit, on
         }}
         acceptMimeTypes={[PDF_MIME]}
         acceptExtensions={['pdf']}
-        maxSizeBytes={MAX_UPLOAD_BYTES}
-        hint="PDF only, up to 20 MB. Make sure you have the right to share it."
+        maxSizeBytes={uploadLimit}
+        hint={`PDF only, up to ${Math.round(uploadLimit / (1024 * 1024))} MB. Make sure you have the right to share it.`}
         error={fileFieldError}
         progress={progress}
         disabled={submitting}

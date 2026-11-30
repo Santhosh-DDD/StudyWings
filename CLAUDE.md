@@ -125,4 +125,4 @@ supabase/
 - Do not claim checks passed unless they were actually run.
 
 ## Current phase
-Session 13 — bookmarks and recently viewed
+Session 15 — admin dashboard, users, AI usage and settings

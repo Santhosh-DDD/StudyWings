@@ -80,6 +80,35 @@ export type Database = {
           },
         ]
       }
+      ai_daily_usage: {
+        Row: {
+          count: number
+          updated_at: string
+          usage_date: string
+          user_id: string
+        }
+        Insert: {
+          count?: number
+          updated_at?: string
+          usage_date: string
+          user_id: string
+        }
+        Update: {
+          count?: number
+          updated_at?: string
+          usage_date?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_daily_usage_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ai_usage_logs: {
         Row: {
           cache_hit: boolean
@@ -992,9 +1021,58 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_ai_usage: { Args: { p_days?: number }; Returns: Json }
+      admin_list_users: {
+        Args: {
+          p_limit?: number
+          p_offset?: number
+          p_request_status?: string
+          p_role?: string
+          p_search?: string
+        }
+        Returns: {
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          is_active: boolean
+          last_sign_in_at: string
+          request_created_at: string
+          request_id: string
+          request_message: string
+          request_status: string
+          role: string
+          total_count: number
+        }[]
+      }
+      admin_set_user_active: {
+        Args: { p_active: boolean; p_user_id: string }
+        Returns: undefined
+      }
+      admin_set_user_role: {
+        Args: { p_role: string; p_user_id: string }
+        Returns: undefined
+      }
+      admin_stats: { Args: never; Returns: Json }
+      ai_daily_limit: { Args: never; Returns: number }
       approve_submission: {
         Args: { p_allow_download?: boolean; p_submission_id: string }
         Returns: string
+      }
+      consume_ai_quota: {
+        Args: { p_user_id: string }
+        Returns: {
+          allowed: boolean
+          daily_limit: number
+          used: number
+        }[]
+      }
+      get_ai_quota: {
+        Args: { p_user_id: string }
+        Returns: {
+          daily_limit: number
+          used: number
+        }[]
       }
       is_admin: { Args: never; Returns: boolean }
       is_contributor: { Args: never; Returns: boolean }
@@ -1022,6 +1100,7 @@ export type Database = {
         Args: { p_resource_id: string }
         Returns: undefined
       }
+      refund_ai_quota: { Args: { p_user_id: string }; Returns: undefined }
       reject_submission: {
         Args: { p_reason: string; p_submission_id: string }
         Returns: undefined

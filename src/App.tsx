@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Route, Routes } from 'react-router-dom'
 import PageLoader from './components/PageLoader'
 import ProtectedRoute from './components/ProtectedRoute'
 
@@ -42,6 +42,10 @@ const AdminSubjects = lazy(() => import('./pages/admin/Subjects'))
 const AdminUnits = lazy(() => import('./pages/admin/Units'))
 const AdminPendingApprovals = lazy(() => import('./pages/admin/PendingApprovals'))
 const AdminResources = lazy(() => import('./pages/admin/Resources'))
+const AdminDashboard = lazy(() => import('./pages/admin/Dashboard'))
+const AdminUsers = lazy(() => import('./pages/admin/Users'))
+const AdminAiUsage = lazy(() => import('./pages/admin/AiUsage'))
+const AdminSettings = lazy(() => import('./pages/admin/Settings'))
 
 const STUDENT = ['student', 'contributor', 'admin'] as const
 const CONTRIBUTOR = ['contributor', 'admin'] as const
@@ -88,8 +92,7 @@ export default function App() {
             </Route>
 
             <Route element={<ProtectedRoute allow={ADMIN} />}>
-              {/* Admin overview arrives in Session 15; until then /admin opens the approval queue. */}
-              <Route path="/admin" element={<Navigate to="/admin/approvals" replace />} />
+              <Route path="/admin" element={<AdminDashboard />} />
               <Route path="/admin/departments" element={<AdminDepartments />} />
               <Route path="/admin/regulations" element={<AdminRegulations />} />
               <Route path="/admin/semesters" element={<AdminSemesters />} />
@@ -98,9 +101,9 @@ export default function App() {
               <Route path="/admin/approvals" element={<AdminPendingApprovals />} />
               <Route path="/admin/resources" element={<AdminResources />} />
               <Route path="/admin/reports" element={<Placeholder title="Reports" session={14} />} />
-              <Route path="/admin/users" element={<Placeholder title="Users" session={15} />} />
-              <Route path="/admin/ai-usage" element={<Placeholder title="AI usage" session={15} />} />
-              <Route path="/admin/settings" element={<Placeholder title="Settings" session={15} />} />
+              <Route path="/admin/users" element={<AdminUsers />} />
+              <Route path="/admin/ai-usage" element={<AdminAiUsage />} />
+              <Route path="/admin/settings" element={<AdminSettings />} />
             </Route>
           </Route>
         </Route>

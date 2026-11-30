@@ -55,6 +55,7 @@ const FILE_TRIGGER_ERRORS: Record<string, string> = {
   file_owner: 'The uploaded file does not belong to your account.',
   file_type: 'The uploaded file is not a PDF.',
   file_size: 'The uploaded file did not arrive intact. Please upload it again.',
+  file_too_large: 'This PDF is larger than the current upload limit set by the administrators.',
 }
 
 function asStatus(v: string): SubmissionStatus {
@@ -349,6 +350,16 @@ export async function downloadMySubmissionFile(path: string): Promise<Uint8Array
   const { data, error } = await supabase.storage.from('resources').download(path)
   if (error || !data) throw new ServiceError('The file could not be loaded. Please try again.')
   return new Uint8Array(await data.arrayBuffer())
+}
+
+/**
+ * Current upload limit in bytes from platform_settings.max_upload_mb (1–20 MB).
+ * The database enforces the same limit; this is only for the form.
+ */
+export async function getUploadLimitBytes(): Promise<number> {
+  const { data } = await supabase.from('platform_settings').select('value').eq('key', 'max_upload_mb').maybeSingle()
+  const mb = typeof data?.value === 'number' ? Math.min(20, Math.max(1, Math.floor(data.value))) : 20
+  return Math.min(MAX_UPLOAD_BYTES, mb * 1024 * 1024)
 }
 
 export { MAX_UPLOAD_BYTES }

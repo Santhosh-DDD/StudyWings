@@ -1,4 +1,7 @@
 import {
+  BarChart3,
+  Settings,
+  Users,
   Bookmark,
   Clock,
   BookOpen,
@@ -43,8 +46,7 @@ export const publicNav: NavItem[] = [
 
 /*
  * Only pages that work are linked. Later sessions add:
- * my reports / admin reports (14),
- * admin overview, users, AI usage and settings (15).
+ * my reports / admin reports (14).
  */
 const studentSection: NavSection = {
   title: 'Study',
@@ -71,8 +73,10 @@ const adminSections: NavSection[] = [
   {
     title: 'Administration',
     items: [
+      { to: '/admin', label: 'Overview', icon: BarChart3, end: true },
       { to: '/admin/approvals', label: 'Pending approvals', icon: CheckSquare },
       { to: '/admin/resources', label: 'Resources', icon: FileStack },
+      { to: '/admin/users', label: 'Users', icon: Users },
     ],
   },
   {
@@ -83,6 +87,13 @@ const adminSections: NavSection[] = [
       { to: '/admin/semesters', label: 'Semesters', icon: CalendarRange },
       { to: '/admin/subjects', label: 'Subjects', icon: Layers },
       { to: '/admin/units', label: 'Units & topics', icon: ListTree },
+    ],
+  },
+  {
+    title: 'Platform',
+    items: [
+      { to: '/admin/ai-usage', label: 'AI usage', icon: Sparkles },
+      { to: '/admin/settings', label: 'Settings', icon: Settings },
     ],
   },
 ]
