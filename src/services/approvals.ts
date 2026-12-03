@@ -11,6 +11,8 @@ export interface PendingSubmission {
   description: string | null
   resource_type: ResourceType
   submitted_at: string
+  /** Version reviewed by the admin; approval fails if the row changes after this. */
+  updated_at: string
   storage_path: string
   file_size_bytes: number
   contributor: string
@@ -44,6 +46,7 @@ const HINT_MESSAGES: Record<string, string> = {
   not_found: 'This submission no longer exists. Refresh the queue.',
   file_missing: 'The uploaded file is missing, so it cannot be published. Reject it with a reason so the contributor can re-upload.',
   file_invalid: 'The uploaded file does not match the submission details, so it cannot be published.',
+  submission_changed: 'The contributor changed this submission while you were reviewing it. Nothing was published. Refresh the queue and review it again.',
   reason_required: 'Enter a reason for the rejection.',
   reason_too_long: 'Keep the reason under 1000 characters.',
 }
@@ -72,7 +75,7 @@ export async function listPendingSubmissions(page: number, pageSize: number) {
   const { data, error, count } = await supabase
     .from('resource_submissions')
     .select(
-      'id, title, description, resource_type, submitted_at, storage_path, file_size_bytes, contributor:profiles!resource_submissions_contributor_id_fkey(full_name), subjects!inner(code, name), units(unit_number, title)',
+      'id, title, description, resource_type, submitted_at, updated_at, storage_path, file_size_bytes, contributor:profiles!resource_submissions_contributor_id_fkey(full_name), subjects!inner(code, name), units(unit_number, title)',
       { count: 'exact' },
     )
     .eq('status', 'pending')
@@ -85,6 +88,7 @@ export async function listPendingSubmissions(page: number, pageSize: number) {
     description: r.description,
     resource_type: isResourceType(r.resource_type) ? r.resource_type : 'notes',
     submitted_at: r.submitted_at,
+    updated_at: r.updated_at,
     storage_path: r.storage_path,
     file_size_bytes: r.file_size_bytes,
     contributor: r.contributor?.full_name || 'Unnamed contributor',
@@ -94,9 +98,10 @@ export async function listPendingSubmissions(page: number, pageSize: number) {
   return { rows, total: count ?? 0 }
 }
 
-export async function approveSubmission(id: string, allowDownload: boolean): Promise<string> {
+export async function approveSubmission(id: string, reviewedUpdatedAt: string, allowDownload: boolean): Promise<string> {
   const { data, error } = await supabase.rpc('approve_submission', {
     p_submission_id: id,
+    p_expected_updated_at: reviewedUpdatedAt,
     p_allow_download: allowDownload,
   })
   if (error) throw mapError(error, 'Could not approve the submission. Nothing was published.')

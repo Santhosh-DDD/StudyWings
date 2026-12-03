@@ -148,7 +148,7 @@ function ReviewPanel({ s, onDone, onClose }: { s: PendingSubmission; onDone: () 
     inFlight.current = true
     setBusy('approve')
     try {
-      await approveSubmission(s.id, allowDownload)
+      await approveSubmission(s.id, s.updated_at, allowDownload)
       toast({ tone: 'success', title: 'Approved and published', description: s.title })
       onDone()
     } catch (err) {

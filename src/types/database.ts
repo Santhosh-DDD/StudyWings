@@ -1056,7 +1056,11 @@ export type Database = {
       admin_stats: { Args: never; Returns: Json }
       ai_daily_limit: { Args: never; Returns: number }
       approve_submission: {
-        Args: { p_allow_download?: boolean; p_submission_id: string }
+        Args: {
+          p_allow_download?: boolean
+          p_expected_updated_at: string
+          p_submission_id: string
+        }
         Returns: string
       }
       consume_ai_quota: {
