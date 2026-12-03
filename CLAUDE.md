@@ -125,4 +125,4 @@ supabase/
 - Do not claim checks passed unless they were actually run.
 
 ## Current phase
-Session 17 — performance and responsive review
+Session 18 — documentation and deployment
