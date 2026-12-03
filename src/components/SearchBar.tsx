@@ -112,7 +112,7 @@ export function SearchBar({ size = 'md', className, onNavigate }: SearchBarProps
         aria-expanded={showPanel}
         aria-controls={listId}
         aria-activedescendant={showPanel && active >= 0 ? `${id}-opt-${active}` : undefined}
-        placeholder={large ? 'Search a subject code, name or topic…' : 'Search subjects, topics…'}
+        placeholder={large ? 'Subject code, name or topic' : 'Search subjects, topics…'}
         value={text}
         maxLength={100}
         onChange={(e) => {
