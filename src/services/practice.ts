@@ -125,28 +125,3 @@ export async function generateQuestions(req: GenerateRequest): Promise<GenerateR
   if (!parsed.success) throw new PracticeError('server_error')
   return parsed.data
 }
-
-// ---------------------------------------------------------------------------
-// Reporting a wrong AI answer (content_reports; RLS: own reports only).
-// Session 14 adds the full report flow for every content type.
-// ---------------------------------------------------------------------------
-export const questionReportSchema = z.object({
-  details: z.string().trim().max(2000, 'Use at most 2000 characters.'),
-})
-
-export async function reportQuestion(questionId: string, details: string): Promise<void> {
-  const parsed = questionReportSchema.parse({ details })
-  const { data: userData, error: userError } = await supabase.auth.getUser()
-  if (userError || !userData.user) throw new PracticeError('unauthorized')
-  const { error } = await supabase.from('content_reports').insert({
-    reporter_id: userData.user.id,
-    target_type: 'practice_question',
-    practice_question_id: questionId,
-    reason: 'wrong_ai_answer',
-    details: parsed.details || null,
-  })
-  if (error) {
-    if (/fetch|network/i.test(error.message)) throw new PracticeError('network')
-    throw new Error('Could not send your report. Please try again.')
-  }
-}

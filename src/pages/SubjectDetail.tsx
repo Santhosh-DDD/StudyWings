@@ -5,6 +5,7 @@ import { BookmarkButton } from '../components/BookmarkButton'
 import { ErrorState } from '../components/ErrorState'
 import { SubjectPractice } from '../components/practice/SubjectPractice'
 import { PublicPage } from '../components/PublicPage'
+import { ReportButton } from '../components/ReportModal'
 import { ResourceCard } from '../components/ResourceCard'
 import { Badge, buttonClasses, Card, EmptyState, Pagination, Skeleton, Tabs } from '../components/ui'
 import { useAsyncData } from '../hooks/useAsyncData'
@@ -142,7 +143,7 @@ function SubjectView({ subject: s }: { subject: Subject }) {
             ),
             content: (
               <div className="space-y-8">
-                <SyllabusSection subjectId={s.id} units={syllabus.data} error={syllabus.error} onRetry={syllabus.reload} />
+                <SyllabusSection subjectId={s.id} subjectLabel={`${s.code} ${s.name}`} units={syllabus.data} error={syllabus.error} onRetry={syllabus.reload} />
                 <UnitResourcesSection units={syllabus.data} loading={syllabus.loading} />
               </div>
             ),
@@ -168,11 +169,13 @@ function SubjectView({ subject: s }: { subject: Subject }) {
 
 function SyllabusSection({
   subjectId,
+  subjectLabel,
   units,
   error,
   onRetry,
 }: {
   subjectId: string
+  subjectLabel: string
   units: SyllabusUnit[] | undefined
   error: string | null
   onRetry: () => void
@@ -183,9 +186,18 @@ function SyllabusSection({
 
   return (
     <section aria-labelledby="syllabus-heading" className="space-y-4">
-      <h2 id="syllabus-heading" className="text-xl font-semibold text-fg">
-        Syllabus
-      </h2>
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <h2 id="syllabus-heading" className="text-xl font-semibold text-fg">
+          Syllabus
+        </h2>
+        <ReportButton
+          target="subject"
+          targetId={subjectId}
+          itemLabel={`Syllabus of ${subjectLabel}`}
+          text="Report syllabus issue"
+          className="self-start sm:self-auto"
+        />
+      </div>
 
       {docs.data && docs.data.rows.length > 0 && (
         <ul className="grid gap-3 sm:grid-cols-2">

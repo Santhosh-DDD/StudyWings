@@ -4,6 +4,7 @@ import { Link, useLocation, useParams } from 'react-router-dom'
 import { ErrorState } from '../components/ErrorState'
 import { PdfViewer } from '../components/pdf/PdfViewer'
 import { PublicPage } from '../components/PublicPage'
+import { ReportButton } from '../components/ReportModal'
 import { Badge, Button, buttonClasses, Card, EmptyState, Skeleton, useToast, type BadgeTone } from '../components/ui'
 import { useAsyncData } from '../hooks/useAsyncData'
 import { useAuth } from '../hooks/useAuth'
@@ -139,6 +140,7 @@ function ResourceContent({ r }: { r: ResourceDetail }) {
                 Downloading is turned off for this resource. You can read it here.
               </p>
             )}
+            <ReportButton target="resource" targetId={r.id} itemLabel={r.title} text="Report a problem" variant="secondary" />
           </div>
         </div>
       </Card>

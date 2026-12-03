@@ -11,8 +11,6 @@ const Register = lazy(() => import('./pages/auth/Register'))
 const ForgotPassword = lazy(() => import('./pages/auth/ForgotPassword'))
 const ResetPassword = lazy(() => import('./pages/auth/ResetPassword'))
 const NotFound = lazy(() => import('./pages/NotFound'))
-// TEMPORARY: replaced page by page in later sessions.
-const Placeholder = lazy(() => import('./pages/Placeholder'))
 
 const Home = lazy(() => import('./pages/Home'))
 const About = lazy(() => import('./pages/About'))
@@ -29,6 +27,7 @@ const Profile = lazy(() => import('./pages/student/Profile'))
 const Practice = lazy(() => import('./pages/student/Practice'))
 const Bookmarks = lazy(() => import('./pages/student/Bookmarks'))
 const RecentlyViewed = lazy(() => import('./pages/student/RecentlyViewed'))
+const MyReports = lazy(() => import('./pages/student/MyReports'))
 
 const ContributorDashboard = lazy(() => import('./pages/contributor/Dashboard'))
 const UploadResource = lazy(() => import('./pages/contributor/UploadResource'))
@@ -46,6 +45,7 @@ const AdminDashboard = lazy(() => import('./pages/admin/Dashboard'))
 const AdminUsers = lazy(() => import('./pages/admin/Users'))
 const AdminAiUsage = lazy(() => import('./pages/admin/AiUsage'))
 const AdminSettings = lazy(() => import('./pages/admin/Settings'))
+const AdminReports = lazy(() => import('./pages/admin/Reports'))
 
 const STUDENT = ['student', 'contributor', 'admin'] as const
 const CONTRIBUTOR = ['contributor', 'admin'] as const
@@ -82,7 +82,7 @@ export default function App() {
             <Route path="/practice" element={<Practice />} />
             <Route path="/bookmarks" element={<Bookmarks />} />
             <Route path="/recent" element={<RecentlyViewed />} />
-            <Route path="/my-reports" element={<Placeholder title="My reports" session={14} />} />
+            <Route path="/my-reports" element={<MyReports />} />
 
             <Route element={<ProtectedRoute allow={CONTRIBUTOR} />}>
               <Route path="/contributor" element={<ContributorDashboard />} />
@@ -100,7 +100,7 @@ export default function App() {
               <Route path="/admin/units" element={<AdminUnits />} />
               <Route path="/admin/approvals" element={<AdminPendingApprovals />} />
               <Route path="/admin/resources" element={<AdminResources />} />
-              <Route path="/admin/reports" element={<Placeholder title="Reports" session={14} />} />
+              <Route path="/admin/reports" element={<AdminReports />} />
               <Route path="/admin/users" element={<AdminUsers />} />
               <Route path="/admin/ai-usage" element={<AdminAiUsage />} />
               <Route path="/admin/settings" element={<AdminSettings />} />

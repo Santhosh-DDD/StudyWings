@@ -1,10 +1,10 @@
-import { ChevronDown, ChevronUp, Flag, Sparkles } from 'lucide-react'
-import { useId, useState, type FormEvent } from 'react'
-import { useAuth } from '../../hooks/useAuth'
+import { ChevronDown, ChevronUp, Sparkles } from 'lucide-react'
+import { useId, useState } from 'react'
 import { cn } from '../../lib/cn'
-import { QUESTION_TYPE_LABELS, reportQuestion, type PracticeQuestion } from '../../services/practice'
+import { QUESTION_TYPE_LABELS, type PracticeQuestion } from '../../services/practice'
 import { BookmarkButton } from '../BookmarkButton'
-import { Badge, Button, Card, Modal, Textarea, useToast, type BadgeTone } from '../ui'
+import { ReportButton } from '../ReportModal'
+import { Badge, Button, Card, type BadgeTone } from '../ui'
 
 const difficultyTone: Record<PracticeQuestion['difficulty'], BadgeTone> = {
   easy: 'success',
@@ -28,8 +28,6 @@ interface QuestionCardProps {
 
 export function QuestionCard({ question: q, index }: QuestionCardProps) {
   const [showAnswer, setShowAnswer] = useState(false)
-  const [reportOpen, setReportOpen] = useState(false)
-  const [reported, setReported] = useState(false)
   const answerId = useId()
 
   return (
@@ -63,15 +61,12 @@ export function QuestionCard({ question: q, index }: QuestionCardProps) {
           {showAnswer ? <ChevronUp className="size-4" aria-hidden="true" /> : <ChevronDown className="size-4" aria-hidden="true" />}
           {showAnswer ? 'Hide model answer' : 'Show model answer'}
         </Button>
-        <Button
-          variant="ghost"
-          onClick={() => setReportOpen(true)}
-          disabled={reported}
+        <ReportButton
+          target="practice_question"
+          targetId={q.id}
+          itemLabel={`Question ${index}`}
           className="w-full sm:w-auto"
-        >
-          <Flag className="size-4" aria-hidden="true" />
-          {reported ? 'Reported' : 'Report'}
-        </Button>
+        />
       </div>
 
       <div
@@ -85,89 +80,6 @@ export function QuestionCard({ question: q, index }: QuestionCardProps) {
           AI-generated answers can contain mistakes. Check them against your notes and textbook.
         </p>
       </div>
-
-      <ReportQuestionModal
-        open={reportOpen}
-        questionId={q.id}
-        onClose={() => setReportOpen(false)}
-        onReported={() => {
-          setReported(true)
-          setReportOpen(false)
-        }}
-      />
     </Card>
-  )
-}
-
-function ReportQuestionModal({
-  open,
-  questionId,
-  onClose,
-  onReported,
-}: {
-  open: boolean
-  questionId: string
-  onClose: () => void
-  onReported: () => void
-}) {
-  const { session } = useAuth()
-  const { toast } = useToast()
-  const [details, setDetails] = useState('')
-  const [error, setError] = useState<string | null>(null)
-  const [sending, setSending] = useState(false)
-  const formId = useId()
-
-  async function handleSubmit(e: FormEvent) {
-    e.preventDefault()
-    if (sending) return
-    if (details.trim().length > 2000) {
-      setError('Use at most 2000 characters.')
-      return
-    }
-    setSending(true)
-    setError(null)
-    try {
-      await reportQuestion(questionId, details)
-      toast({ tone: 'success', title: 'Report sent', description: 'An administrator will review this question.' })
-      setDetails('')
-      onReported()
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not send your report. Please try again.')
-    } finally {
-      setSending(false)
-    }
-  }
-
-  return (
-    <Modal
-      open={open}
-      onClose={onClose}
-      dismissible={!sending}
-      title="Report a wrong AI answer"
-      description="Tell us what is incorrect so an administrator can review it."
-      footer={
-        <>
-          <Button variant="ghost" onClick={onClose} disabled={sending}>
-            Cancel
-          </Button>
-          <Button type="submit" form={formId} loading={sending} disabled={!session}>
-            {sending ? 'Sending…' : 'Send report'}
-          </Button>
-        </>
-      }
-    >
-      <form id={formId} onSubmit={handleSubmit} noValidate>
-        <Textarea
-          label="What is wrong?"
-          optional
-          rows={4}
-          maxLength={2000}
-          showCount
-          value={details}
-          onChange={(e) => setDetails(e.target.value)}
-          error={error ?? undefined}
-        />
-      </form>
-    </Modal>
   )
 }

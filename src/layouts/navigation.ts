@@ -10,6 +10,7 @@ import {
   CheckSquare,
   ClipboardList,
   FileStack,
+  Flag,
   FolderUp,
   GraduationCap,
   Layers,
@@ -44,10 +45,7 @@ export const publicNav: NavItem[] = [
   { to: '/contact', label: 'Contact', icon: User },
 ]
 
-/*
- * Only pages that work are linked. Later sessions add:
- * my reports / admin reports (14).
- */
+/* Only pages that work are linked. */
 const studentSection: NavSection = {
   title: 'Study',
   items: [
@@ -56,6 +54,7 @@ const studentSection: NavSection = {
     { to: '/practice', label: 'AI practice', icon: Sparkles },
     { to: '/bookmarks', label: 'Bookmarks', icon: Bookmark },
     { to: '/recent', label: 'Recently viewed', icon: Clock },
+    { to: '/my-reports', label: 'My reports', icon: Flag },
     { to: '/profile', label: 'Profile', icon: User },
   ],
 }
@@ -76,6 +75,7 @@ const adminSections: NavSection[] = [
       { to: '/admin', label: 'Overview', icon: BarChart3, end: true },
       { to: '/admin/approvals', label: 'Pending approvals', icon: CheckSquare },
       { to: '/admin/resources', label: 'Resources', icon: FileStack },
+      { to: '/admin/reports', label: 'Reports', icon: Flag },
       { to: '/admin/users', label: 'Users', icon: Users },
     ],
   },

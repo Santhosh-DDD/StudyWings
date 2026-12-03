@@ -39,7 +39,7 @@ export default function AdminDashboard() {
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             <Stat label="Pending submissions" value={s?.submissions_by_status.pending} icon={<CheckSquare />} to="/admin/approvals" tone="text-warning-700 bg-warning-50" />
             <Stat label="Contributor requests" value={s?.pending_contributor_requests} icon={<UserPlus />} to="/admin/users?request=pending" tone="text-warning-700 bg-warning-50" />
-            <Stat label="Open reports" value={s?.open_reports} icon={<Flag />} tone="text-danger-700 bg-danger-50" />
+            <Stat label="Open reports" value={s?.open_reports} icon={<Flag />} to="/admin/reports" tone="text-danger-700 bg-danger-50" />
             <Stat label="Published resources" value={s?.resources.published} icon={<FileStack />} to="/admin/resources" />
             <Stat label="Students" value={s?.users_by_role.student} icon={<Users />} to="/admin/users?role=student" />
             <Stat label="Contributors" value={s?.users_by_role.contributor} icon={<Users />} to="/admin/users?role=contributor" />
